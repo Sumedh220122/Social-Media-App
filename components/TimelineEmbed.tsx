@@ -1,8 +1,5 @@
+import { useSession } from 'next-auth/react';
 import { useEffect } from 'react';
-
-interface Props{
-    screenName: string,
-}
 
 const TimelineEmbed = () => {
   useEffect(() => {
@@ -12,14 +9,16 @@ const TimelineEmbed = () => {
     document.body.appendChild(script);
   }, []);
 
+  const {data: session} = useSession();
+
   return (
-    <div>
+    <div className='mt-4 flex justify-center'>
       <a
         className="twitter-timeline"
-        href="https://twitter.com/imVKohli?ref_src=twsrc%5Etfw"
+        href={`https://twitter.com/sumedhr7?ref_src=twsrc%5Etfw`}
         data-height="600"
       >
-        Tweets by @XDevelopers
+        Tweets by {session?.user?.name || "elonmusk"}
       </a>
     </div>
   );

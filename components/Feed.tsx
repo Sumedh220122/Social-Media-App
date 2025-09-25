@@ -30,7 +30,7 @@ function Feed({tweets: tweetsProp}: Props) {
   }
 
   return (
-    <div className='col-span-7 border-x border-gray-300 max-h-screen overflow-scroll lg:col-span-5'>
+    <div className='col-span-7 border-x border-gray-300 max-h-screen overflow-scroll lg:col-span-5 scrollbar-hide'>
         <div className='flex items-center justify-between'>
             <h1 className='p-5 pb-0 text-xl font-bold'>Home</h1>
             <ArrowPathIcon  onClick = {handleRefresh} 
