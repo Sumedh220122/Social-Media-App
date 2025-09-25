@@ -22,6 +22,7 @@ function TweetComponent({tweet}: Props) {
 
   const refreshComments = async () => {
     const comments: Comment[] = await fetchComments(tweet._id)
+
     setComments(comments);
   }
 
@@ -62,6 +63,7 @@ function TweetComponent({tweet}: Props) {
       <div className='mt-5 flex justify-between'>
         <div className='flex cursor-pointer items-center space-x-3 text-gray-400'>
           <ChatBubbleLeftRightIcon className='h-5 w-5'/>
+          <p>{comments.length}</p>
         </div>
         
         <div className='flex cursor-pointer items-center space-x-3 text-gray-400'>
@@ -78,24 +80,26 @@ function TweetComponent({tweet}: Props) {
       </div>
 
       {comments?.length > 0 && (
-        <div>
+        <div className='my-2 mt-5 max-h-44 space-y-5 overflow-y-scroll border-t
+                        border-gray-100 p-5'>
           {
             comments.map(comment => (
-              <div key = {comment._id}>
+              <div key = {comment._id} className='relative flex space-x-2'>
+                <hr className='absolute left-3 top-10 h-8 border-x border-gray-300'/>
                 <img src = {comment.profileImg}
-                className='h-7 w-7 object-cover rounded-full'/>
+                className='mt-2 h-7 w-7 object-cover rounded-full'/>
                 
                 <div>
-                  <p>{comment.username}</p>
-                  <p>
-                    @{comment.username.replace(/\s+/g, '').toLowerCase()}.
-                  </p>
-
-                  <TimeAgo
-                    date={comment._createdAt}
-                  />
-                </div>
+                  <div className='flex items-center space-x-1'>
+                    <p className='mr-1 font-bold'>{comment.username}</p>
+                    <p className='hidden text-sm text-gray-500 lg:inline'>
+                      @{comment.username.replace(/\s+/g, '').toLowerCase()}.</p>
+                    <TimeAgo
+                      date={comment._createdAt}
+                    />
+                  </div>
                 <p>{comment.comment}</p>
+                </div>
               </div>
             ))
           }
