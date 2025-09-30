@@ -3,7 +3,7 @@ import React, { JSX, SVGProps, ComponentType} from 'react'
 interface Props{
     Icon: ComponentType<SVGProps<SVGSVGElement>>
     title: string
-    onClick?: () => {}
+    onClick?: () => void
 }
 
 function SidebarRow({Icon, title, onClick}: Props) {
